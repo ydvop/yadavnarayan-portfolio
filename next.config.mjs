@@ -1,21 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "img.youtube.com",
-        pathname: "/vi/**",
-      },
-      {
-        protocol: "https",
-        hostname: "i.ytimg.com",
-        pathname: "/**",
-      },
-    ],
+  // The films moved onto the page with all the work.
+  redirects: async () => [{ source: "/films", destination: "/work#films", permanent: true }],
+  images: { qualities: [75, 85] },
+  experimental: {
+    // Lets a project image expand into its case page on navigation.
+    viewTransition: true,
   },
 };
 

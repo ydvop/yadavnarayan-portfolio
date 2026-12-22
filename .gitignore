@@ -9,3 +9,7 @@ node_modules/
 .env*.local
 .DS_Store
 .vercel
+*.tsbuildinfo
+
+# Local originals of the videos served from Cloudflare R2
+.media-backup/

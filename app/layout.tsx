@@ -1,60 +1,34 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Footer, Header } from "@/components/Chrome";
+import { site } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
+const switzer = localFont({
+  src: "./fonts/Switzer-Variable.woff2",
+  variable: "--font-switzer",
+  weight: "100 900",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-});
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#101010" },
+  ],
+};
 
 export const metadata: Metadata = {
-  title: "Yadav Narayan — Video Editor & Motion Designer",
-  description:
-    "Video editor and motion designer crafting cinematic stories for brands. Specializing in high-energy promos, podcasts, and branded content with sharp attention to detail and purposeful editing.",
-  keywords: [
-    "video editing",
-    "freelance video editor",
-    "adobe premiere",
-    "adobe premiere rush",
-    "youtube editor",
-    "ae video editor",
-    "editing studio",
-    "youtube studio editor",
-    "film and video editor",
-    "best editing",
-    "video editing service",
-    "fiverr video editing",
-    "video editing company",
-    "video editing agency",
-    "video editing services",
-    "youtube video editing",
-    "remote video editing",
-    "video editing prices",
-    "editing subtitles",
-    "online youtube video editing",
-    "videography podcast",
-  ],
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
   verification: {
     google: "_9knsxL2pOkLm4PIib7Wx8PCbMovdeEyBZ3DdD7jHjY",
   },
-  openGraph: {
-    title: "Yadav Narayan — Video Editor & Motion Designer",
-    description:
-      "A living showreel — cinematic portfolio showcasing high-end video editing and motion design work.",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Yadav Narayan — Video Editor & Motion Designer",
-    description:
-      "A living showreel — cinematic portfolio showcasing high-end video editing and motion design work.",
-  },
+  openGraph: { title: site.title, description: site.description, type: "website", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description, images: ["/og.jpg"] },
 };
 
 export default function RootLayout({
@@ -63,14 +37,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={switzer.variable}>
       <head>
-        <link rel="preconnect" href="https://www.youtube-nocookie.com" />
-        <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
-        <link rel="preconnect" href="https://img.youtube.com" />
-        <link rel="dns-prefetch" href="https://img.youtube.com" />
-        <link rel="dns-prefetch" href="https://www.youtube.com" />
-        <link rel="dns-prefetch" href="https://s.ytimg.com" />
+        <link rel="preconnect" href={site.videos} />
         {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-K5DQEXMX86"
@@ -107,7 +76,7 @@ export default function RootLayout({
                 "Video Editor & Motion Designer",
               ],
               description:
-                "Video editor, motion designer and creative production lead based in Hyderabad, India. Founder of ProdBeast, a video review and publishing workspace for creators and editors.",
+                "Creative production lead based in Hyderabad, India, working across video, motion, events and web. Founder of ProdBeast, a video review and publishing workspace for creators and editors.",
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Hyderabad",
@@ -142,8 +111,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased" suppressHydrationWarning>
-        {children}
+      <body>
+        <Header />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );
