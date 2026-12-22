@@ -96,6 +96,12 @@ export function Story() {
     let slots: Rect[] = [];
     let grains: Grain[][] = [];
     const tiles = { size: 1, cols: 0, rows: 0, noise: new Float32Array() };
+    /**
+     * One screen, in pixels, that stays put when a phone's address bar comes and
+     * goes. window.innerHeight doesn't, and would make the story jump.
+     */
+    const screen = board.querySelector<HTMLElement>(".finale");
+    let unit = screen?.offsetHeight || window.innerHeight;
     const g = { w: 0, h: 0, dpr: 1, cell: 1, cols: 0, rows: 0, scale: 1, cx: 0, foot: 0 };
 
     const place = (i: number) => {
@@ -109,15 +115,17 @@ export function Story() {
     };
 
     const measure = () => {
-      const { width: w, height: h } = board.getBoundingClientRect();
+      // The stage also covers the strip behind the address bar. He stands above it.
+      const { width: w, height: full } = board.getBoundingClientRect();
+      const h = unit;
       if (!w || !images.length) return;
       const narrow = w <= h;
       page = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || page;
       g.w = w;
-      g.h = h;
+      g.h = full;
       g.dpr = Math.min(window.devicePixelRatio || 1, 2);
       el.width = Math.round(w * g.dpr);
-      el.height = Math.round(h * g.dpr);
+      el.height = Math.round(full * g.dpr);
       // Stacked, he gets whatever height the longest text leaves, less his label.
       const text = board.querySelector<HTMLElement>(".story-text");
       const longest = Math.max(0, ...Array.from(text?.children ?? [], (el) => (el as HTMLElement).offsetHeight));
@@ -130,7 +138,7 @@ export function Story() {
       g.foot = h - Math.min(w, h) * (narrow ? 0.05 : 0.032);
       g.cell = (VIEW.width * g.scale) / COLS;
       g.cols = Math.ceil(w / g.cell);
-      g.rows = Math.ceil(h / g.cell);
+      g.rows = Math.ceil(full / g.cell);
       const count = g.cols * g.rows;
       order = noise(g.cols, g.rows);
       heat = new Float32Array(count);
@@ -192,7 +200,7 @@ export function Story() {
 
       tiles.size = w / (narrow ? 9 : 20);
       tiles.cols = narrow ? 9 : 20;
-      tiles.rows = Math.ceil(h / tiles.size);
+      tiles.rows = Math.ceil(full / tiles.size);
       tiles.noise = noise(tiles.cols, tiles.rows);
 
       if (art.current) {
@@ -393,7 +401,7 @@ export function Story() {
     const update = (now: number) => {
       raf = 0;
       const rect = root.getBoundingClientRect();
-      const vh = window.innerHeight;
+      const vh = unit;
       if (rect.bottom < -vh) return;
 
       if (hot) {
@@ -493,6 +501,7 @@ export function Story() {
     );
 
     const resize = new ResizeObserver(() => {
+      unit = screen?.offsetHeight || window.innerHeight;
       if (images.filter(Boolean).length <= LAST) return;
       measure();
       schedule();
@@ -511,13 +520,14 @@ export function Story() {
   const now = evolution[clamp(active, 0, LAST)];
 
   return (
-    <section ref={section} className="story" aria-label="How I got here" style={{ height: `${(SCREENS + 1) * 100}svh` }}>
-      <span id="story" className="story-start" style={{ top: `${PART.intro * 100}svh` }} />
+    <section ref={section} className="story" aria-label="How I got here" style={{ height: `calc(${SCREENS} * var(--screen) + var(--stage))` }}>
+      <span id="story" className="story-start" style={{ top: `calc(${PART.intro} * var(--screen))` }} />
       <div
         ref={stage}
         className="story-stage"
         style={{ backgroundColor: evolution[0].paper, color: now.ink }}
-        onPointerMove={(e: PointerEvent) => brush.current(e.clientX, e.clientY)}
+        // Not for touch: there a move is a scroll.
+        onPointerMove={(e: PointerEvent) => e.pointerType !== "touch" && brush.current(e.clientX, e.clientY)}
       >
         <canvas ref={canvas} aria-hidden="true" />
         <div
