@@ -97,8 +97,8 @@ export function Story() {
     let grains: Grain[][] = [];
     const tiles = { size: 1, cols: 0, rows: 0, noise: new Float32Array() };
     /**
-     * One screen, in pixels, that stays put when a phone's address bar comes and
-     * goes. window.innerHeight doesn't, and would make the story jump.
+     * One screen, in pixels (--screen). It stays put when a phone's bars come and
+     * go. window.innerHeight doesn't, and would make the story jump.
      */
     const screen = board.querySelector<HTMLElement>(".finale");
     let unit = screen?.offsetHeight || window.innerHeight;
@@ -504,7 +504,8 @@ export function Story() {
       unit = screen?.offsetHeight || window.innerHeight;
       if (images.filter(Boolean).length <= LAST) return;
       measure();
-      schedule();
+      // Resizing wipes the canvas, so draw again before the browser paints.
+      update(performance.now());
     });
     resize.observe(board);
     window.addEventListener("scroll", schedule, { passive: true });

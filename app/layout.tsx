@@ -31,13 +31,39 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: site.title, description: site.description, images: ["/og.jpg"] },
 };
 
+/**
+ * On an iPhone, Chrome resizes the page as its bars slide, and even svh follows.
+ * Anything sized to the screen would then move under the reader's finger, so on
+ * touch screens the size is fixed in pixels, and only turning the phone resets it.
+ * --screen is one screen. --stage reaches behind the bars, so no gap can show.
+ */
+const lockScreen = `(function () {
+  var root = document.documentElement, width = 0, timer;
+  if (!matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+  function set() {
+    var a = screen.width, b = screen.height, h = innerHeight;
+    root.style.setProperty("--screen", h + "px");
+    root.style.setProperty("--stage", Math.max(h, width < h ? Math.max(a, b) : Math.min(a, b)) + "px");
+  }
+  function check() {
+    if (root.clientWidth === width) return;
+    width = root.clientWidth;
+    set();
+    clearTimeout(timer);
+    timer = setTimeout(set, 350);
+  }
+  check();
+  clearTimeout(timer);
+  addEventListener("resize", check);
+})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={switzer.variable}>
+    <html lang="en" data-scroll-behavior="smooth" className={switzer.variable} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href={site.videos} />
         {/* Google Analytics */}
@@ -112,6 +138,8 @@ export default function RootLayout({
         />
       </head>
       <body>
+        {/* First in the body, so the size is locked before anything is laid out. */}
+        <script dangerouslySetInnerHTML={{ __html: lockScreen }} />
         <Header />
         <main>{children}</main>
         <Footer />

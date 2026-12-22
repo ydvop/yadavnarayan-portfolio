@@ -2,6 +2,10 @@
 
 :root {
   color-scheme: light dark;
+  /* One screen, and one screen with a phone's bars out of the way. Fixed in pixels on
+     touch screens (see layout.tsx). Size things with these, never with vh or svh. */
+  --screen: 100svh;
+  --stage: 100lvh;
   --bg: #fafafa;
   --ink: #141414;
   --mute: #6b6b6b;
@@ -197,7 +201,7 @@ p {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: calc(100svh - 4.5rem);
+  min-height: calc(var(--screen) - 4.5rem);
   padding-block: 2rem 8rem;
   text-align: center;
 }
@@ -310,8 +314,8 @@ p {
 }
 
 .not-found {
-  min-height: 70vh;
-  padding-top: clamp(3.5rem, 9vh, 7rem);
+  min-height: calc(var(--screen) * 0.7);
+  padding-top: clamp(3.5rem, var(--screen) * 0.09, 7rem);
 }
 
 .not-found p {
@@ -319,7 +323,7 @@ p {
 }
 
 .archive-head {
-  padding-block: clamp(3.5rem, 9vh, 7rem) clamp(2.5rem, 4vw, 4rem);
+  padding-block: clamp(3.5rem, var(--screen) * 0.09, 7rem) clamp(2.5rem, 4vw, 4rem);
 }
 
 .archive-films {
@@ -353,7 +357,7 @@ p {
 
   .hero .huge {
     margin-top: 0.5rem;
-    font-size: min(8.4vw, 13svh);
+    font-size: min(8.4vw, var(--screen) * 0.13);
   }
 
   .hero .hero-actions {
@@ -367,13 +371,15 @@ p {
 
 /* ---------- Scroll story ---------- */
 
-/* On a phone the address bar comes and goes. The story is timed and laid out on the
-   small screen, which never changes, and the stage is painted to the large one. */
 .story {
-  --screen: 100svh;
-  --stage: 100lvh;
-  --pad: clamp(1.5rem, 4.5svh, 3.5rem);
+  --pad: clamp(1.5rem, var(--screen) * 0.045, 3.5rem);
   position: relative;
+}
+
+/* The stage is taller than the screen on a phone. Don't leave that as a hole after it. */
+.story + section {
+  position: relative;
+  margin-top: calc(var(--screen) - var(--stage));
 }
 
 .story-start {
@@ -384,6 +390,10 @@ p {
   position: sticky;
   top: 0;
   height: var(--stage);
+  /* A finger resting here is about to scroll, not to select. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   padding: var(--pad) var(--gutter);
   overflow: hidden;
   transition: color 300ms ease;
@@ -458,13 +468,13 @@ p {
 
 .story-text .display {
   white-space: pre-line;
-  font-size: min(clamp(2rem, 0.8rem + 3.3vw, 4.75rem), 11svh);
+  font-size: min(clamp(2rem, 0.8rem + 3.3vw, 4.75rem), var(--screen) * 0.11);
 }
 
 .story-text .lead {
   white-space: pre-line;
   margin-top: 1.25rem;
-  font-size: min(clamp(1.0625rem, 0.9rem + 0.6vw, 1.5rem), 5svh);
+  font-size: min(clamp(1.0625rem, 0.9rem + 0.6vw, 1.5rem), var(--screen) * 0.05);
 }
 
 @media (max-aspect-ratio: 1/1) {
@@ -493,7 +503,7 @@ p {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(2.5rem, 7svh, 4.5rem);
+  gap: clamp(2.5rem, var(--screen) * 0.07, 4.5rem);
   padding-inline: var(--gutter);
   color: var(--ink);
   text-align: center;
@@ -518,7 +528,7 @@ p {
 }
 
 .evo {
-  width: min(100%, 48rem, 100svh);
+  width: min(100%, 48rem, var(--screen));
 }
 
 .evo-art {
@@ -1131,7 +1141,7 @@ p {
 .case-head {
   display: grid;
   gap: clamp(2.5rem, 4.5vw, 4rem);
-  padding-block: clamp(4rem, 11vh, 8rem) clamp(3rem, 5vw, 4.5rem);
+  padding-block: clamp(4rem, var(--screen) * 0.11, 8rem) clamp(3rem, 5vw, 4.5rem);
 }
 
 .case-title .display {
