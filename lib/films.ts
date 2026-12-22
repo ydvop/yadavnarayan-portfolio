@@ -31,15 +31,17 @@ export const films: Film[] = [
 
 /**
  * `id` is the last part of the Instagram address. Its cover is public/reels/<id>.jpg, 9:16.
- * Clients are mixed, so one face doesn't fill a row.
+ * Rows are five wide, two on a phone. Grouped by client: Happening, Novoscan, Fitnesstalks, iknowanam.
  */
 export const reels = [
-  { id: "DHcq4BMo6gq", title: "Sab kuch milega lekin", client: "Fitnesstalks" },
-  { id: "DPT14pVlfMW", title: "Love is overhyped", client: "iknowanam" },
+  { id: "DgHx60vI_BW", title: "Smart design or sneaky trick?", client: "Happening" },
+  { id: "Df9hcTio0Np", title: "More stuff ≠ more effort", client: "Happening" },
   { id: "DJWVuewzUpp", title: "Feel like crap syndrome", client: "Novoscan" },
-  { id: "DFCYrx2Ideg", title: "Show this to your mom", client: "Fitnesstalks" },
   { id: "DJmDdJxTRCo", title: "Brain on empty", client: "Novoscan" },
-  { id: "DD3n1dkos1Q", title: "Chalo Karan Ahooja chale", client: "Fitnesstalks" },
-  { id: "DQo0ZDklOph", title: "Aaj admin poetic mood mein hai", client: "iknowanam" },
   { id: "DJ_zmMhT-WW", title: "Thyroid overmedication", client: "Novoscan" },
+  { id: "DHcq4BMo6gq", title: "Sab kuch milega lekin", client: "Fitnesstalks" },
+  { id: "DFCYrx2Ideg", title: "Show this to your mom", client: "Fitnesstalks" },
+  { id: "DD3n1dkos1Q", title: "Chalo Karan Ahooja chale", client: "Fitnesstalks" },
+  { id: "DPT14pVlfMW", title: "Love is overhyped", client: "iknowanam" },
+  { id: "DQo0ZDklOph", title: "Aaj admin poetic mood mein hai", client: "iknowanam" },
 ];
