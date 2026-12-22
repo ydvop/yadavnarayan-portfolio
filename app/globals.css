@@ -629,6 +629,12 @@ p {
   display: none;
 }
 
+.more {
+  display: flex;
+  justify-content: center;
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+}
+
 .tabs {
   display: flex;
   flex-wrap: wrap;

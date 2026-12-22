@@ -56,12 +56,14 @@ export function Filter({ heading, children }: { heading?: string; children: Reac
     });
   };
 
+  const more = show === "all" ? "/work" : `/work?show=${show}`;
+
   const bar = (
     <div className="inset">
       {heading && (
         <div className="section-head">
           <h2 id="work-title">{heading}</h2>
-          <Link className="quiet" href={show === "all" ? "/work" : `/work?show=${show}`} aria-label="View more work">
+          <Link className="quiet" href={more} aria-label="View more work">
             View more
           </Link>
         </div>
@@ -83,6 +85,13 @@ export function Filter({ heading, children }: { heading?: string; children: Reac
       </Suspense>
       {heading ? bar : <div className="shell">{bar}</div>}
       {children}
+      {heading && (
+        <div className="more">
+          <Link className="button plain" href={more} aria-label="View more work">
+            View more
+          </Link>
+        </div>
+      )}
     </div>
   );
 }
