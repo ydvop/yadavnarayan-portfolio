@@ -17,7 +17,10 @@ export const brandFilm = {
   embed: "https://drive.google.com/file/d/1moDvPSwBMfwsJKoAIa6Wfc1QL4wNPbqJ/preview",
 };
 
-/** Newest first. Older work sits at the end of each list. */
+/** Address of the YouTube player for a film. */
+export const youtube = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+
+/** The first four also show on the homepage, under "Video work". Newest first. Older work sits at the end of each list. */
 export const films: Film[] = [
   { id: "xCtRBWz_VAE", title: "UXINDIA 2025 promo", client: "UXINDIA", role: "Motion design", year: 2025, group: "Events and brand" },
   { id: "_ta59Wt_8Ik", title: "cnMaestro walkthrough", client: "Cambium Networks", role: "Motion design", year: 2025, group: "Events and brand" },

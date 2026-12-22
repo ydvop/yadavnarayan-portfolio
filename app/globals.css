@@ -629,6 +629,52 @@ p {
   gap: clamp(3rem, 6.2vw, 5.75rem) var(--column);
 }
 
+.filter[data-show="all"] [data-extra],
+.filter[data-show="video"] [data-kind="product"],
+.filter[data-show="product"] [data-kind="video"] {
+  display: none;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding-bottom: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+@media (max-width: 380px) {
+  .tabs {
+    column-gap: 0.9rem;
+    font-size: 0.9375rem;
+  }
+}
+
+.tabs button {
+  padding-block: 0.5rem;
+  color: var(--mute);
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.45em;
+  transition:
+    color 200ms ease,
+    text-decoration-color 200ms ease;
+}
+
+.tabs button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tabs button:hover {
+    color: var(--ink);
+  }
+}
+
+/* The heading and its tabs sit together. */
+.filter .section-head {
+  padding-bottom: 0.75rem;
+}
+
 .tile {
   display: block;
   width: 100%;
@@ -642,6 +688,11 @@ p {
 
 .tile .media {
   aspect-ratio: 16 / 10;
+}
+
+/* Thumbnails are a little wider than a tile, and their titles start at the left. */
+.media .film-still {
+  object-position: 0 50%;
 }
 
 .tile img,

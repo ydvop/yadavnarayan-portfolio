@@ -23,7 +23,9 @@ export type Block =
 
 export type Project = {
   slug: string;
-  /** Shown on the all-work page, but not on the homepage. */
+  /** Which tab it belongs under: video work, or websites and products. */
+  kind: "video" | "product";
+  /** On the homepage, shown only under its own tab and not under "All". */
   archive?: boolean;
   title: string;
   /** Muted line next to the title on the homepage. */
@@ -40,6 +42,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "uxindia-2026",
+    kind: "video",
     title: "UXINDIA 2026",
     line: "Stage visuals, films, website and production",
     summary:
@@ -151,6 +154,7 @@ export const projects: Project[] = [
   },
   {
     slug: "prodbeast",
+    kind: "product",
     title: "ProdBeast",
     line: "Video review and publishing, in one place",
     summary:
@@ -227,6 +231,7 @@ export const projects: Project[] = [
   },
   {
     slug: "happening-cms",
+    kind: "product",
     title: "Happening Journal CMS",
     line: "A blog your AI agent can run",
     summary: "A publishing system where you can write a post yourself, or ask your own AI agent to do it without opening the CMS.",
@@ -298,6 +303,7 @@ export const projects: Project[] = [
   },
   {
     slug: "oonjal",
+    kind: "product",
     title: "Oonjal",
     line: "A website for a therapy practice",
     summary: "A calm website for a therapy practice, built around a swing.",
@@ -371,6 +377,7 @@ export const projects: Project[] = [
   },
   {
     slug: "offscript",
+    kind: "product",
     title: "OffScript",
     line: "Rehearse the conversation you're dreading",
     summary:
@@ -431,6 +438,7 @@ export const projects: Project[] = [
   },
   {
     slug: "design-pitch",
+    kind: "product",
     archive: true,
     title: "Design Pitch 2027",
     line: "Website design",
@@ -499,6 +507,7 @@ export const projects: Project[] = [
   },
   {
     slug: "uxindia-website",
+    kind: "product",
     archive: true,
     title: "UXINDIA website",
     line: "Website design",

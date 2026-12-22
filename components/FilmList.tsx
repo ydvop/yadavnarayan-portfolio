@@ -2,7 +2,7 @@
 
 import { useReducedMotion, useSpring, motion } from "framer-motion";
 import { type PointerEvent, useState } from "react";
-import type { Film } from "@/lib/films";
+import { type Film, youtube } from "@/lib/films";
 import { Player } from "./Player";
 
 const SPRING = { stiffness: 260, damping: 32, mass: 0.7 };
@@ -70,15 +70,7 @@ export function FilmList({ films }: { films: Film[] }) {
         </div>
       </motion.div>
 
-      <Player
-        film={
-          playing && {
-            title: playing.title,
-            src: `https://www.youtube-nocookie.com/embed/${playing.id}?autoplay=1&rel=0&playsinline=1`,
-          }
-        }
-        onClose={() => setPlaying(null)}
-      />
+      <Player film={playing && { title: playing.title, src: youtube(playing.id) }} onClose={() => setPlaying(null)} />
     </>
   );
 }
