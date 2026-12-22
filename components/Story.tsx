@@ -237,7 +237,7 @@ export function Story() {
       return out;
     };
 
-    const draw = (from: number, t: number, e: number, o: number) => {
+    const draw = (from: number, t: number, e: number, o: number, c0: number) => {
       if (!scenes.length) return;
       const to = Math.min(from + 1, LAST);
       const { cell, cols, rows } = g;
@@ -311,6 +311,15 @@ export function Story() {
       if (t > 0) paint(to, (c) => ease(clamp((t - 0.25 - order[c] * 0.45) / 0.3)));
       ctx.globalAlpha = 1;
 
+      // The first colour builds up in tiles, from the bottom of the stage.
+      if (c0 < 1) {
+        flood(
+          evolution[0].paper,
+          (x, y) => 0.55 * ((y + 0.5) / tiles.rows) + 0.45 * tiles.noise[y * tiles.cols + x],
+          1 - c0,
+        );
+      }
+
       // The colour breaks away in tiles, farthest from him first.
       if (o > 0) {
         const [fx, fy] = [g.cx / tiles.size, (g.foot - (VIEW.height * g.scale) / 2) / tiles.size];
@@ -323,7 +332,7 @@ export function Story() {
       }
     };
 
-    /** Tiles that shrink to uncover the page. */
+    /** Tiles that shrink to uncover the page. Run backwards, they build the colour up. */
     const flood = (colour: string, delay: (x: number, y: number) => number, p: number) => {
       ctx.fillStyle = colour;
       for (let y = 0; y < tiles.rows; y++) {
@@ -401,8 +410,9 @@ export function Story() {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const at = -rect.top / vh;
       const snap = (n: number) => (reduced ? Math.round(n) : n);
-      // He starts forming while the section is still arriving.
-      const e = snap(clamp((at + 0.4) / (PART.intro + 0.4)));
+      // The colour builds while the section arrives, and he starts forming before it is whole.
+      const c0 = snap(clamp((at + 0.92) / 1.04));
+      const e = snap(clamp((at + 0.22) / (PART.intro + 0.22)));
       const f = clamp((at - PART.intro) / PART.scenes) * LAST;
       const o = snap(clamp((at - PART.intro - PART.scenes - PART.hold) / PART.outro));
       const from = Math.min(Math.floor(f), LAST - 1);
@@ -411,8 +421,8 @@ export function Story() {
 
       const [a, b] = [rgb(evolution[from].paper), rgb(evolution[from + 1].paper)];
       board.style.backgroundColor =
-        o > 0 ? page : `rgb(${a.map((v, k) => Math.round(mix(v, b[k], step))).join(" ")})`;
-      board.style.setProperty("--grid", String(1 - clamp(o / 0.15)));
+        o > 0 || c0 < 1 ? page : `rgb(${a.map((v, k) => Math.round(mix(v, b[k], step))).join(" ")})`;
+      board.style.setProperty("--grid", String((1 - clamp(o / 0.15)) * clamp((at - 0.12) / 0.2)));
 
       if (frame.current && scenes.length) {
         // The outline is drawn from its label once he has arrived.
@@ -425,7 +435,7 @@ export function Story() {
         frame.current.style.transform = `translate(${g.cx - w / 2}px, ${g.foot - h + 6}px)`;
         frame.current.style.opacity = drawn > 0.02 ? "1" : "0";
       }
-      draw(from, step, e, o);
+      draw(from, step, e, o, c0);
       setActive(e < 0.45 ? -1 : o > 0.02 ? LAST + 1 : from + (step >= 0.5 ? 1 : 0));
       setFormed(o > birth(0) + 0.22);
       setDone(o >= 1);
