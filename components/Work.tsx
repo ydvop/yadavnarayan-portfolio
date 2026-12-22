@@ -9,7 +9,7 @@ import { MediaFrame } from "./MediaFrame";
 /**
  * The brand film and the projects. On the homepage, `data-extra` tiles stay out of
  * "All" and fill up their own tab, so every tab there has six. The all-work page
- * (`all`) shows every project, and lists the films below instead.
+ * (`all`) shows every project and every film.
  */
 export function Tiles({ all }: { all?: boolean }) {
   return (
@@ -36,17 +36,16 @@ export function Tiles({ all }: { all?: boolean }) {
           </Link>
         </div>
       ))}
-      {!all &&
-        films.slice(0, 4).map((film) => (
-          <div key={film.id} data-kind="video" data-extra>
-            <FilmTile
-              title={film.title}
-              line={`${film.role} for ${film.client}`}
-              src={youtube(film.id)}
-              poster={`/films/${film.id}.jpg`}
-            />
-          </div>
-        ))}
+      {films.slice(0, all ? undefined : 4).map((film) => (
+        <div key={film.id} data-kind="video" data-extra={!all || undefined}>
+          <FilmTile
+            title={film.title}
+            line={`${film.role} for ${film.client}`}
+            src={youtube(film.id)}
+            poster={`/films/${film.id}.jpg`}
+          />
+        </div>
+      ))}
     </div>
   );
 }

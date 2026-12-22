@@ -19,7 +19,7 @@ export function Jump({ to, className, children }: { to: string; className?: stri
       target.scrollIntoView({ behavior: "instant" });
       history.pushState(null, "", `#${to}`);
     };
-    if (document.startViewTransition) document.startViewTransition(go);
+    if (document.startViewTransition) document.startViewTransition(go).ready.catch(() => {});
     else go();
   };
 

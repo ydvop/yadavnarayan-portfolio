@@ -46,7 +46,10 @@ export function Filter({ heading, children }: { heading?: string; children: Reac
     tiles.forEach((tile, i) => {
       tile.style.viewTransitionName = `tile-${i}`;
     });
-    document.startViewTransition(apply).finished.finally(() => {
+    const transition = document.startViewTransition(apply);
+    // Rejects if the screen changes size midway. The tab has still switched.
+    transition.ready.catch(() => {});
+    transition.finished.finally(() => {
       tiles.forEach((tile) => {
         tile.style.viewTransitionName = "";
       });
