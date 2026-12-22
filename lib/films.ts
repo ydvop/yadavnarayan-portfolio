@@ -21,7 +21,7 @@ export const youtube = (id: string) => `https://www.youtube-nocookie.com/embed/$
 export const films: Film[] = [
   { id: "xCtRBWz_VAE", title: "UXINDIA 2025 promo", client: "UXINDIA", role: "Motion design", year: 2025 },
   { id: "_ta59Wt_8Ik", title: "cnMaestro walkthrough", client: "Cambium Networks", role: "Motion design", year: 2025 },
-  { id: "j72veh8D0Rw", title: "What does it mean for India to become a design power?", client: "UXINDIA", role: "Edit", year: 2025 },
+  { id: "IQqj1ju7vuw", title: "Synthetic users or real users?", client: "UXINDIA", role: "Edit", year: 2026 },
   { id: "QTw9RT_PGRU", title: "Building Solana", client: "Solfate", role: "Edit", year: 2024 },
   { id: "KWmNP7-r1RU", title: "BB Ki Vines transformation", client: "Fitnesstalks", role: "Edit", year: 2025 },
   { id: "cWLQMc9GJEc", title: "A private yacht in Dubai", client: "Fitnesstalks", role: "Edit", year: 2025 },
